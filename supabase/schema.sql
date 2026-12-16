@@ -1,0 +1,14 @@
+create table public.admins(user_id uuid primary key references auth.users(id) on delete cascade);
+create table public.portfolio(id integer primary key check(id=1),content jsonb not null);
+create table public.events(id bigint generated always as identity primary key,kind text not null check(kind in ('visit','resume','project')),target text not null default '' check(length(target)<=100),created_at timestamptz not null default now());
+alter table public.admins enable row level security;
+alter table public.portfolio enable row level security;
+alter table public.events enable row level security;
+create policy "read own admin" on public.admins for select to authenticated using(user_id=auth.uid());
+create policy "public portfolio" on public.portfolio for select to anon,authenticated using(true);
+create policy "admin insert" on public.portfolio for insert to authenticated with check(exists(select 1 from public.admins where user_id=auth.uid()));
+create policy "admin update" on public.portfolio for update to authenticated using(exists(select 1 from public.admins where user_id=auth.uid())) with check(exists(select 1 from public.admins where user_id=auth.uid()));
+create policy "public event insert" on public.events for insert to anon,authenticated with check(true);
+create policy "admin event read" on public.events for select to authenticated using(exists(select 1 from public.admins where user_id=auth.uid()));
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('resumes','resumes',true,5242880,array['application/pdf']);
+create policy "admin resume upload" on storage.objects for insert to authenticated with check(bucket_id='resumes' and exists(select 1 from public.admins where user_id=auth.uid()));

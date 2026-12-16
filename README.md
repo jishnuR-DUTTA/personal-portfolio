@@ -1,0 +1,15 @@
+# Developer portfolio
+Node.js 22 LTS recommended. Run npm install, copy .env.example to .env.local, then npm run dev. Open http://localhost:3000. Public demo works without credentials.
+## Supabase
+Create a project, run supabase/schema.sql once in SQL Editor. In Authentication > Users create a user with email/password. Copy its UUID and run: insert into public.admins(user_id) values ('YOUR-USER-UUID'); Disable public signups in Auth settings. Copy project URL and anon/publishable key into .env.local. Never use service role keys in browser variables. Set GITHUB_USERNAME to your public GitHub username; optional server-only GITHUB_TOKEN. Restart dev server. Open /admin and sign in, edit content, upload PDF, publish. Resume files are public; remove old files manually in Storage when needed.
+## Deploy
+Run npm run build locally. Push to GitHub (do not commit .env.local). Import repo into Vercel and configure the same environment variables. Deploy. Verify mobile layout, links, admin access and analytics. Public event counts are approximate, not unique visitors; clicks are not confirmed downloads. Public event insertion is susceptible to spam; add rate limiting before high-traffic deployment. No personal visitor identifiers are stored by application analytics. Hosting providers may maintain logs. No runtime/build test was performed in the authoring environment. Replace all sample content before sharing.
+
+## V2 design
+Custom Tailwind/CSS implementations inspired by Magic UI, Aceternity UI and shadcn/ui; no third-party template code is imported. Existing database schema and environment variables are unchanged. Copy your existing .env.local into this folder (never commit it). If your database already exists, do not rerun schema.sql. Run npm install, npm run dev, then npm run build to verify. Project illustrations are abstract placeholders. Admin analytics counts events, not unique visitors. No production build was executed for this release.
+
+## Personalized V3
+Default content comes from your supplied resume. The bundled public PDF has the phone number removed; review it before publishing. The GitHub profile is linked, but individual project URLs are left blank until verified. If Supabase already has a published portfolio row, it takes precedence over the new defaults; update it via admin. Copy your existing .env.local if configured. The database schema is unchanged. No runtime build has been verified in the generation environment.
+
+## V4 GitHub synchronization
+Public repository list (up to 100), profile README in a collapsible section, and project README pages at /projects/<repo>. Markdown is rendered with GFM support; raw HTML is disabled. Relative images and links are resolved against GitHub. Cache revalidates after 300 seconds; open home pages poll every five minutes. Admin Sync with GitHub invalidates the cache; reload the public page afterward. Existing curated profile and featured projects remain editable in Supabase. No schema changes. Run npm install again for new Markdown dependencies. No live build or GitHub integration test has been performed.

@@ -1,0 +1,2 @@
+import {github,username,readme} from '../../../lib/github';
+export async function GET(){try{const r=await github(`/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=100`);if(!r.ok)throw Error();const repos=await r.json();const profile=await readme(username).catch(()=>null);return Response.json({repos,profile,username});}catch{return Response.json({repos:[],message:'GitHub temporarily unavailable.',username});}}

@@ -1,0 +1,4 @@
+import 'server-only';
+export const username=process.env.GITHUB_USERNAME||'jishnuR-DUTTA';
+export async function github(path:string, fresh=false){const token=process.env.GITHUB_TOKEN;return fetch('https://api.github.com'+path,{headers:{Accept:'application/vnd.github+json',...(token?{Authorization:`Bearer ${token}`}:{})},...(fresh?{cache:'no-store' as const}:{next:{revalidate:300,tags:['github-content']}})});}
+export async function readme(repo:string){const r=await github(`/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo)}/readme`);if(r.status===404)return null;if(!r.ok)throw new Error('GitHub unavailable');const d=await r.json();if(d.encoding!=='base64'||typeof d.content!=='string')return null;return {markdown:Buffer.from(d.content,'base64').toString('utf8'),path:d.path as string};}
