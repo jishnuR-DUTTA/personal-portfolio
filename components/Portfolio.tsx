@@ -146,12 +146,12 @@ export default function Portfolio({ profile: p }: { profile: Profile }) {
               Open to opportunities
             </p>
             <h1>
-              {names[0]}
+              {names.length > 1 ? names.slice(0, -1).join(" ") : names[0]}
               {names.length > 1 && (
                 <>
                   {" "}
                   <br />
-                  {names.slice(1).join(" ")}
+                  {names[names.length - 1]}
                 </>
               )}
               <span>.</span>
